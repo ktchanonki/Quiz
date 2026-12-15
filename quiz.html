@@ -212,6 +212,30 @@ body{line-height:1.62}
 /* Date subordinate to main call to action */
 #homeDateDay{font-size:clamp(23px,6.5vw,29px)}
 @media(max-width:649px){#homeDateDay{font-size:clamp(23px,6.5vw,29px)}}
+
+/* Home hierarchy: larger actions, bottom-aligned count, cropped ring */
+#home .home-action-title{font-size:clamp(32.8125px,7.8125vw,46.875px)}
+#home .home-count{
+ --ring-size:clamp(76px,22vw,108px);
+ box-sizing:border-box;border-top:0;min-height:calc(var(--ring-size) + 12px);
+ padding:12px calc(var(--ring-size) / 2 + 12px) 0 0;
+ align-content:end;overflow:hidden;
+}
+#home .home-count::after{
+ box-sizing:border-box;top:auto;bottom:0;right:0;
+ width:var(--ring-size);height:var(--ring-size);border-width:clamp(10px,3vw,16px);
+ transform:translateX(50%);
+}
+@media(max-width:649px){
+ #home .home-action-title{font-size:clamp(37.5px,10.9375vw,46.875px)}
+ #home .home-action-card{min-height:clamp(115px,15dvh,140px)}
+ #home .home-count{margin-top:auto}
+ #home .home-divider{margin-top:16px}
+}
+
+/* Home only: let spacing and the colored action separate sections. */
+#home .home-date{border-bottom:0}
+#home .home-action-card.write-card{border:4px solid var(--ink);border-radius:0;padding-inline:14px}
 </style>
 <script>
 (function(){
