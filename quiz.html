@@ -34,6 +34,67 @@ button,input,textarea,select{font:inherit;color:inherit;border-radius:0;box-shad
  #correctPlayers label{font-size:18px;min-height:48px}
  #correctPlayers input{flex:none}
 }
+
+/* Mobile-first editorial redesign: no cards, rounded corners or floating shadows */
+.home-count{border-top:1px solid var(--rule);margin:22px 0 4px;padding:13px 0;color:var(--red);font-size:clamp(19px,5vw,24px);font-weight:850}
+#quiz-result .result-kicker{margin-top:24px}
+#quiz-result h3{font-size:clamp(34px,9vw,48px);margin:0 0 18px}
+.score-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px}
+.score-rank{font-size:22px;font-weight:900;color:var(--red)}
+.score-name{font-size:22px;font-weight:800;overflow-wrap:anywhere}
+.score-row strong{font-size:30px}
+.score-row small{font-size:15px}
+.score-lead{grid-template-columns:1fr auto;grid-template-areas:'rank rank' 'name score';padding:18px 0 22px;border-top:3px solid var(--ink)}
+.score-lead .score-rank{grid-area:rank;font-size:clamp(76px,24vw,110px);line-height:.9;letter-spacing:-.09em}
+.score-lead .score-name{grid-area:name;font-size:clamp(27px,7vw,34px)}
+.score-lead strong{grid-area:score;font-size:clamp(40px,11vw,54px)}
+@keyframes numberArrive{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.number-pop{animation:numberArrive 150ms ease-out}
+@media(prefers-reduced-motion:reduce){.number-pop{animation:none}}
+@media(max-width:649px){
+ .container{min-height:100dvh}
+ .home-date{padding:16px 0 18px}
+ #homeDateDay{font-size:clamp(36px,10vw,44px)}
+ #homeDateWeekday{font-size:17px}
+ .home-action-card{min-height:84px}
+ .home-action-title{font-size:clamp(25px,7vw,30px)}
+ .home-tools{display:flex;flex-direction:column;gap:0}
+ .home-tool-btn{font-size:19px;min-height:54px;text-align:left;border-bottom:1px solid var(--rule)}
+ .home-footer-note{font-size:15px;margin-top:15px}
+ #quiz.playing{min-height:calc(100dvh - 86px)}
+ #quiz-play{min-height:calc(100dvh - 86px);display:flex;flex-direction:column}
+ #quiz-play[style*="none"]{display:none}
+ .question-card{flex:1;display:flex;flex-direction:column;min-height:230px}
+ .edition{min-height:110px;align-items:end}
+ .folio{font-size:clamp(88px,25vw,110px)}
+ #currentQuestion{font-size:clamp(32px,8.5vw,36px);line-height:1.26}
+ #currentQuestion.long-question{font-size:clamp(24px,6.5vw,28px)}
+ #currentAnswer{font-size:18px}
+ #answerText{font-size:24px}
+ #quiz-play legend{font-size:19px}
+ #correctPlayers label{font-size:21px;min-height:56px}
+ #quiz-play .next{min-height:66px;font-size:23px}
+ #quiz-play .end{font-size:17px;min-height:50px}
+ #quiz-result{min-height:calc(100dvh - 135px);flex-direction:column}
+ #quiz-result[style*="block"]{display:flex!important}
+ #quiz-result .card{display:flex;flex-direction:column;flex:1;border-bottom:0}
+ #quiz-result #scoreBoard{flex:1}
+ #quiz-result .primary-btn{margin-top:24px!important;min-height:68px;font-size:23px}
+}
+
+/* Mobile readability and high-contrast CSV actions */
+.home-tools{gap:8px}
+.home-tool-btn{background:#30312f;color:#f7f0de;border:1px solid #30312f;border-radius:0;text-decoration:none;text-align:left;padding:12px 16px;font-weight:800;min-height:56px}
+.home-tool-btn:hover{background:#41423f;text-decoration:none}
+.home-tool-btn:focus-visible{outline:3px solid #a52420;outline-offset:2px}
+@media(max-width:649px){
+ #manage label,#write label,#quiz-setup label,.overlay label{font-size:18px;line-height:1.45}
+ #manage .tag,#write .tag,#quiz-setup .tag,.overlay .tag{font-size:17px;min-height:44px}
+ #questionCountBar,.a-text,.home-footer-note{font-size:17px!important}
+ #manage button:not(.primary-btn),#write button:not(.primary-btn),#quiz-setup button:not(.primary-btn),.overlay button{font-size:17px!important}
+ .home-tools{gap:9px;flex-direction:column}
+ .home-tool-btn{font-size:16.15px!important;min-height:58px;border:1px solid #30312f!important;text-align:left}
+}
 </style>
 </head>
 <body>
@@ -69,7 +130,7 @@ button,input,textarea,select{font:inherit;color:inherit;border-radius:0;box-shad
           </button>
         </div>
 
-        <div class="home-divider">題庫工具</div>
+        <p class="home-count" id="homeQuestionCount" aria-live="polite"></p><div class="home-divider">題庫工具</div>
 
         <div class="home-tools">
           <button onclick="exportCSV()" class="home-tool-btn">匯出 CSV</button>
@@ -251,8 +312,13 @@ let currentCorrect = [];
 let editingQuestionId = null;
 
 // ========== 工具函數 ==========
+function updateHomeCount() {
+  const el = document.getElementById('homeQuestionCount');
+  if (el) el.textContent = `題庫共有 ${questions.length} 題`;
+}
 function saveQuestions() {
   localStorage.setItem('questions', JSON.stringify(questions));
+  updateHomeCount();
 }
 
 function savePlayers() {
@@ -289,6 +355,7 @@ function getDateString() {
 
 // ========== 模式切換 ==========
 function showMode(mode) {
+  if (mode === 'home') updateHomeCount();
   if (mode === 'home') renderHomeDate();
   document.getElementById('quiz').classList.remove('playing');
   document.getElementById('mastMode').textContent = ({home:'QUIZ',manage:'題庫',write:'題庫',quiz:'開局設定'})[mode] || '';
@@ -872,10 +939,16 @@ function nextQuestion(isFirst = false) {
 
 function updateQuestionContent() {
   const n = String(questionNumber).padStart(2, '0');
-  document.getElementById('quizFolio').textContent = n;
+  const folio = document.getElementById('quizFolio');
+  folio.textContent = n;
+  folio.classList.remove('number-pop');
+  void folio.offsetWidth;
+  folio.classList.add('number-pop');
   const tags = currentQuestion.tags || [];
   document.getElementById('quizCategory').textContent = '第 ' + n + ' 題' + (tags.length ? '／' + tags.join('、') : '');
-  document.getElementById('currentQuestion').textContent = currentQuestion.question;
+  const questionEl = document.getElementById('currentQuestion');
+  questionEl.textContent = currentQuestion.question;
+  questionEl.classList.toggle('long-question', currentQuestion.question.length > 85);
   document.getElementById('answerText').textContent = currentQuestion.answer;
 }
 
@@ -932,11 +1005,23 @@ function endQuiz() {
   const board = document.getElementById('scoreBoard');
   const sorted = Object.entries(sessionScores).sort((a, b) => b[1] - a[1]);
   board.innerHTML = sorted.map(([name, score], index) => `
-    <div class="score-row">
-      <span>${index + 1}. ${escapeHtml(name)}</span>
-      <strong>${score} 分</strong>
+    <div class="score-row ${index === 0 ? 'score-lead' : ''}">
+      <span class="score-rank">${String(index + 1).padStart(2, '0')}</span>
+      <span class="score-name">${escapeHtml(name)}</span>
+      <strong><span class="score-number" data-score="${score}">${score}</span><small> 分</small></strong>
     </div>
   `).join('');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const counters = board.querySelectorAll('.score-number');
+    const started = performance.now();
+    const animate = now => {
+      if (document.getElementById('quiz-result').style.display === 'none') return;
+      const progress = Math.min(1, (now - started) / 400);
+      counters.forEach(el => { el.textContent = Math.round(Number(el.dataset.score) * (1 - (1-progress)**3)); });
+      if (progress < 1) requestAnimationFrame(animate);
+    };
+    requestAnimationFrame(animate);
+  }
 }
 
 function backToSetup() {
