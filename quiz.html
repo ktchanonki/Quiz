@@ -15,6 +15,25 @@ button,input,textarea,select{font:inherit;color:inherit;border-radius:0;box-shad
 #quiz.playing>.back-btn,#quiz.playing>h2{display:none}.edition{display:flex;align-items:end;justify-content:space-between;gap:8px;overflow:hidden;padding-top:12px}.folio{margin-right:-.04em;color:var(--red);font:900 clamp(84px,29vw,140px)/.8 Arial,sans-serif;letter-spacing:-.09em}.category{color:var(--red);font-size:13px;font-weight:850;padding-bottom:5px}.question-card{overflow-wrap:anywhere}#currentQuestion{font-size:clamp(24px,6vw,37px);font-weight:900;line-height:1.24;margin:14px 0 12px}#currentAnswer{display:flex!important;align-items:baseline;gap:12px;border-top:1px solid var(--rule);padding:8px 0 13px;font-size:13px}#answerText{font-size:19px}#quiz-play fieldset{margin:0 0 12px;padding:0;border:0;min-width:0}legend{font-size:13px;font-weight:850;padding:0 0 3px}#correctPlayers label{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin:0;border-bottom:1px solid var(--rule);cursor:pointer;overflow-wrap:anywhere}#correctPlayers label:has(input:checked){color:var(--red);font-weight:850}.seam{border-top:2px dashed var(--rule);height:7px}.next{display:flex;justify-content:space-between;align-items:center}.end{padding-inline:0;text-decoration:underline;text-underline-offset:4px}.result-kicker{color:var(--red);font-weight:850;font-size:13px}.score-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}.score-row strong{color:var(--red);white-space:nowrap;font-size:22px}
 .overlay{position:fixed;inset:0;z-index:5;align-items:center;justify-content:center;padding:12px;background:#0007}.overlay>div{background:var(--paper);width:min(100%,520px);max-height:90dvh;overflow:auto;overscroll-behavior:contain;border-top:3px solid var(--ink);padding:18px}.overlay h2{font-size:26px}body.modal-open{overflow:hidden}.form-row{display:flex;align-items:center;gap:8px}.form-row button{flex:none;border:1px solid var(--rule)}
 @media(min-width:650px){.question-card{display:grid;grid-template-columns: minmax(0, .9fr) minmax(0,1.1fr);align-items:end;gap:28px}.edition{flex-direction:column-reverse;align-items:start;padding:22px 0 0}.folio{font-size:clamp(140px,24vw,240px);margin-left:-.09em}.category{margin-top:10px}#quiz-play fieldset{margin-top:14px}}
+.home-date{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+#homeDateWeekday{color:var(--muted);white-space:nowrap}
+@media(max-width:649px){
+ .mast{font-size:14px}
+ .home-date{margin:16px 0 12px;font-family:system-ui,sans-serif;letter-spacing:0}
+ #homeDateDay{font-size:28px;line-height:1.15;font-weight:850}
+ #homeDateWeekday{font-size:14px}
+ .home-action-card{min-height:60px}
+ .home-tool-btn{font-size:16px}
+ .folio{font-size:clamp(78px,24.6vw,112px);flex:none}
+ .category{font-size:15px;min-width:0;overflow-wrap:anywhere}
+ #currentQuestion{font-size:clamp(28px,7.5vw,30px)}
+ #currentAnswer{font-size:16px}
+ #currentAnswer>span{flex:none}
+ #answerText{font-size:22px;min-width:0}
+ #quiz-play legend{font-size:16px}
+ #correctPlayers label{font-size:18px;min-height:48px}
+ #correctPlayers input{flex:none}
+}
 </style>
 </head>
 <body>
@@ -24,14 +43,16 @@ button,input,textarea,select{font:inherit;color:inherit;border-radius:0;box-shad
     <!-- 首頁 -->
     <div id="home">
       <section class="home-panel">
-        <time class="home-date" id="homeDate" datetime="2026-12-15">2026年12月15日</time>
+        <time class="home-date" id="homeDate" datetime="2026-12-15"><span id="homeDateDay">12月15日</span><span id="homeDateWeekday">星期二</span></time>
         <script>
           function renderHomeDate() {
             const el = document.getElementById('homeDate');
             const d = new Date();
             const y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate();
             el.dateTime = `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-            el.textContent = `${y}年${m}月${day}日`;
+            document.getElementById('homeDateDay').textContent = `${m}月${day}日`;
+            document.getElementById('homeDateWeekday').textContent = '星期' + '日一二三四五六'[d.getDay()];
+            el.setAttribute('aria-label', `${y}年${m}月${day}日，星期${'日一二三四五六'[d.getDay()]}`);
           }
           renderHomeDate();
         </script>
