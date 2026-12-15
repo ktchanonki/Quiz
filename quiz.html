@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>競技問答｜撕頁日曆</title>
+  <title>競技問答 QUIZ</title>
   <style>
 *{box-sizing:border-box} :root{color-scheme:light;--paper:#f5efdd;--ink:#181610;--red:#b5221d;--rule:#8c806c;--soft:#e9dfc8;--on:#fff8e9;--muted:#665d4e}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#26231e;--ink:#fff1d7;--red:#ff796a;--rule:#a79a83;--soft:#383128;--on:#211510;--muted:#d0bea5}}
@@ -137,8 +137,50 @@ input:not([type=checkbox]):not([type=file]),textarea,select{font-size:16px;line-
 }
 @media(max-width:359px){.home-tools{grid-template-columns:1fr}.home-tool-btn:last-of-type{grid-column:auto}#manage>div:first-of-type .primary-btn{width:100%!important}.score-lead .score-name{font-size:23px}.score-lead strong{font-size:36px}}
 @media(max-width:649px) and (max-height:500px){.mast{position:static}.overlay{align-items:center;padding:12px}.overlay>div{max-height:calc(100dvh - 24px)}}
+
+/* Memphis Editorial: flat, asymmetric, high contrast */
+:root{--accent:#1749e6;--accent-ink:#fff;--accent-text:#1749e6;--paper:#f6f1e6;--ink:#171717;--rule:#5b5851;--muted:#494640;--soft:#e8dfd0}
+body{background:var(--paper);color:var(--ink)}
+.mast{border-bottom:4px solid var(--ink);text-transform:uppercase}
+.home-date{border-bottom:4px solid var(--ink)}
+.home-action-card.quiz-card{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);transform:skewY(-2deg);margin:12px 0 20px}
+.home-action-card.quiz-card>span{transform:skewY(2deg)}
+.home-action-card.write-card{border:0;border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);background:transparent}
+.home-action-card{border-radius:0;box-shadow:none}
+.home-count{color:var(--ink)}.home-count-number{color:var(--accent-text)}
+.home-divider{border-top:4px solid var(--ink)}
+.home-tool-btn{background:#30312f;color:#f7f0de;border-color:#30312f}
+.folio,.category,.result-kicker,.score-rank,.score-row strong,.end{color:var(--accent-text)}
+#quizFolio{font-weight:950;letter-spacing:-.12em}
+#quiz-play .next,#quiz-result .primary-btn,button.primary-btn{background:var(--accent);color:var(--accent-ink)}
+#quiz-play .seam{border-top:3px dashed var(--ink)}
+#currentAnswer{border-top:4px solid var(--accent)}
+#correctPlayers label:has(input:checked){background:var(--soft);color:var(--ink);font-weight:900}
+#correctPlayers label:has(input:checked)::before{content:'✓';color:var(--accent-text);font-size:22px}
+.tag[aria-pressed=true]{color:var(--ink);border-color:var(--accent);background:var(--soft);font-weight:900}
+.tag[aria-pressed=true]::before{color:var(--accent-text)}
+.score-lead{border-top:5px solid var(--ink)}
+.home-panel{position:relative}
+.home-panel::before{content:'';position:absolute;right:0;top:82px;width:92px;height:46px;background:repeating-linear-gradient(135deg,#f6c900 0 9px,#171717 9px 14px);pointer-events:none;opacity:.95}
+#homeDateDay{position:relative;z-index:1}
+@media(max-width:649px){.home-panel::before{top:94px;width:70px;height:36px}.home-action-card.quiz-card{margin:10px 0 18px}.home-action-card.write-card{border:0;border-top:4px solid var(--ink);border-bottom:4px solid var(--ink)}.home-count{margin-top:14px}.home-divider{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){.number-pop{animation:none}}
 </style>
-</head>
+<script>
+(function(){
+  const themes = [
+    {name:'Coral Pop', accent:'#E94F70', ink:'#171717', text:'#A8173F'},
+    {name:'Electric Blue', accent:'#1749E6', ink:'#FFFFFF', text:'#1749E6'},
+    {name:'Electric Violet', accent:'#7945D8', ink:'#FFFFFF', text:'#6330B9'}
+  ];
+  const theme = themes[Math.floor(Math.random()*themes.length)];
+  const root = document.documentElement;
+  root.style.setProperty('--accent',theme.accent);
+  root.style.setProperty('--accent-ink',theme.ink);
+  root.style.setProperty('--accent-text',theme.text);
+  root.dataset.theme = theme.name;
+})();
+</script></head>
 <body>
   <div class="container">
     <header class="mast"><h1>競技問答</h1><span id="mastMode">QUIZ</span></header>
